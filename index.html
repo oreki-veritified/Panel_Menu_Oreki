@@ -347,7 +347,9 @@
 </head>
 <body>
 
-<audio id="bg-music" loop autoplay preload="auto" playsinline>
+<!-- Audio Element (Hidden) -->
+<!-- Sử dụng nhạc nền Cyberpunk miễn phí bản quyền -->
+<audio id="bg-music" loop>
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
@@ -443,33 +445,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // --- AUDIO HANDLING ---
     const audio = document.getElementById('bg-music');
-    audio.volume = 0.4;
+    audio.volume = 0.4; // 40% volume
     audio.loop = true;
     
-    // Force loop manually to ensure it repeats
-    audio.addEventListener('ended', function() {
-        this.currentTime = 0;
-        this.play();
-    }, false);
-    
+    // Try to play on first interaction
     function playAudio() {
-        audio.play().then(() => {
-            // Chỉ xóa sự kiện khi nhạc đã thực sự chạy
-            document.removeEventListener('click', playAudio);
-            document.removeEventListener('touchstart', playAudio);
-        }).catch(e => {
-            console.log("Audio play failed, will try again on next interaction:", e);
-        });
+        audio.play().catch(e => console.log("Audio play failed (waiting for interaction):", e));
+        document.removeEventListener('click', playAudio);
+        document.removeEventListener('touchstart', playAudio);
     }
-
-    // Try to play immediately
-    playAudio();
-
     document.addEventListener('click', playAudio);
     document.addEventListener('touchstart', playAudio);
-    document.addEventListener('scroll', playAudio);
-    document.addEventListener('keydown', playAudio);
 
     const headerText = "[ Oreki_Veritified ]";
     const headerEl = document.getElementById('rainbow-header');
